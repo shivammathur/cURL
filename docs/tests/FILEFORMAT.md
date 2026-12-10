@@ -193,6 +193,8 @@ Available substitute variables include:
 - `%RESOLVE` - server/resolve command
 - `%RTSP6PORT` - IPv6 port number of the RTSP server
 - `%RTSPPORT` - Port number of the RTSP server
+- `%SMBPORT` - Port number of the SMB server
+- `%SMBSPORT` - Port number of the SMBS server
 - `%SMTP6PORT` - IPv6 port number of the SMTP server
 - `%SMTPPORT` - Port number of the SMTP server
 - `%SOCKSPORT` - Port number of the SOCKS4/5 server
@@ -303,6 +305,8 @@ Send back this contents instead of the `<data>` one. The `NUM` is set by:
 - The test number in the request line is >10000 and this is the remainder of
   [test case number]%10000.
 - The request was HTTP and included digest details, which adds 1000 to `NUM`
+- If an HTTP request is NTLM type-1, it adds 1001 to `NUM`
+- If an HTTP request is NTLM type-3, it adds 1002 to `NUM`
 - If an HTTP request is Basic and `NUM` is already >=1000, it adds 1 to `NUM`
 - If an HTTP request is Negotiate, `NUM` gets incremented by one for each
   request with Negotiate authorization header on the same test case.
@@ -455,6 +459,7 @@ What server(s) this test case requires/uses. Available servers:
 - `rtsp-ipv6`
 - `scp`
 - `sftp`
+- `smb`
 - `smtp`
 - `socks4`
 - `socks5`
@@ -522,6 +527,8 @@ Features testable here are:
 - `netrc`
 - `nghttpx`
 - `nghttpx-h3`
+- `NTLM`
+- `NTLM_WB`
 - `OpenSSL`
 - `override-dns` - this build can use a "fake" DNS server
 - `parsedate`

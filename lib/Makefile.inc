@@ -73,6 +73,8 @@ LIB_VAUTH_CFILES =      \
   vauth/gsasl.c         \
   vauth/krb5_gssapi.c   \
   vauth/krb5_sspi.c     \
+  vauth/ntlm.c          \
+  vauth/ntlm_sspi.c     \
   vauth/oauth2.c        \
   vauth/spnego_gssapi.c \
   vauth/spnego_sspi.c   \
@@ -193,12 +195,14 @@ LIB_CFILES =         \
   creds.c            \
   cshutdn.c          \
   curl_addrinfo.c    \
+  curl_endian.c      \
   curl_fnmatch.c     \
   curl_fopen.c       \
   curl_get_line.c    \
   curl_gethostname.c \
   curl_gssapi.c      \
   curl_memrchr.c     \
+  curl_ntlm_core.c   \
   curl_range.c       \
   curl_refcount.c    \
   curl_sasl.c        \
@@ -238,6 +242,7 @@ LIB_CFILES =         \
   http_chunks.c      \
   http_digest.c      \
   http_negotiate.c   \
+  http_ntlm.c        \
   http_proxy.c       \
   idn.c              \
   if2ip.c            \
@@ -245,6 +250,7 @@ LIB_CFILES =         \
   ldap.c             \
   llist.c            \
   macos.c            \
+  md4.c              \
   md5.c              \
   memdebug.c         \
   mime.c             \
@@ -274,6 +280,7 @@ LIB_CFILES =         \
   setopt.c           \
   sha256.c           \
   slist.c            \
+  smb.c              \
   smtp.c             \
   socketpair.c       \
   socks.c            \
@@ -322,6 +329,7 @@ LIB_HFILES =         \
   creds.h            \
   curl_addrinfo.h    \
   curl_ctype.h       \
+  curl_endian.h      \
   curl_fnmatch.h     \
   curl_fopen.h       \
   curl_get_line.h    \
@@ -329,8 +337,10 @@ LIB_HFILES =         \
   curl_gssapi.h      \
   curl_hmac.h        \
   curl_ldap.h        \
+  curl_md4.h         \
   curl_md5.h         \
   curl_memrchr.h     \
+  curl_ntlm_core.h   \
   curl_printf.h      \
   curl_range.h       \
   curl_refcount.h    \
@@ -373,6 +383,7 @@ LIB_HFILES =         \
   http_chunks.h      \
   http_digest.h      \
   http_negotiate.h   \
+  http_ntlm.h        \
   http_proxy.h       \
   idn.h              \
   if2ip.h            \
@@ -408,6 +419,7 @@ LIB_HFILES =         \
   setup-win32.h      \
   sigpipe.h          \
   slist.h            \
+  smb.h              \
   smtp.h             \
   sockaddr.h         \
   socketpair.h       \

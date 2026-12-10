@@ -155,6 +155,12 @@
 /* disable WebSockets */
 #undef CURL_DISABLE_WEBSOCKETS
 
+/* enable NTLM support */
+#undef CURL_ENABLE_NTLM
+
+/* to enable SMB */
+#undef CURL_ENABLE_SMB
+
 /* Definition to make a library symbol externally visible. */
 #undef CURL_EXTERN_SYMBOL
 

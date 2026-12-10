@@ -121,6 +121,9 @@
 /* disables netrc parser */
 #cmakedefine CURL_DISABLE_NETRC 1
 
+/* enables NTLM support */
+#cmakedefine CURL_ENABLE_NTLM 1
+
 /* disables date parsing */
 #cmakedefine CURL_DISABLE_PARSEDATE 1
 
@@ -144,6 +147,9 @@
 
 /* disabled shuffle DNS feature */
 #cmakedefine CURL_DISABLE_SHUFFLE_DNS 1
+
+/* disables SMB */
+#cmakedefine CURL_ENABLE_SMB 1
 
 /* disables SMTP */
 #cmakedefine CURL_DISABLE_SMTP 1
